@@ -30,19 +30,19 @@
       <StackPanel Grid.Row="1" Orientation="Horizontal">
         <RadioButton
           IsChecked="{Binding IsGroupBy}"
-          Content="Group by"
+          Content="{Binding TxtIsGroupBy}"
           Margin="5"/>
 
         <RadioButton
           IsChecked="{Binding IsThenBy}"
-          Content="Group by - Then by"
+          Content="{Binding TxtIsThenBy}"
           Margin="5"/>
       </StackPanel>
 
       <CheckBox
         Grid.Row="2"
         IsChecked="{Binding IsRecursive}"
-        Content="Group recursive"
+        Content="{Binding TxtIsRecursive}"
         Margin="5"/>
     </Grid>
   </DataTemplate>
