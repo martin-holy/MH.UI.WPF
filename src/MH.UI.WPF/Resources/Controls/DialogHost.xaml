@@ -47,7 +47,7 @@
 
         <Button
           Grid.Column="2"
-          ToolTip="Close"
+          ToolTip="{Binding Text, Source={x:Static uic:Dialog.CloseCommand}}"
           Content="&#xE106;"
           Style="{DynamicResource MH.S.Button.Window.Close}"
           Command="uic:Dialog.CloseCommand"
