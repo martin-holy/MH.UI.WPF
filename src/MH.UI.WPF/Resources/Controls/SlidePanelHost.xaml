@@ -17,12 +17,13 @@
 
   <DataTemplate DataType="{x:Type uic:SlidePanelPinButton}">
     <c:IconToggleButton
+      DataContext="{Binding ViewModel, RelativeSource={RelativeSource AncestorType=c:SlidePanelHost}}"
       ap:Icon.Data="{StaticResource IconPin}"
       ap:Icon.Size="14"
       Width="20"
       Height="20"
       IsThreeState="False"
-      IsChecked="{Binding ViewModel.IsPinned, RelativeSource={RelativeSource AncestorType=c:SlidePanelHost}, FallbackValue=False}"
-      ToolTip="Pin panel"/>
+      IsChecked="{Binding IsPinned, FallbackValue=False}"
+      ToolTip="{Binding TxtPinButton, FallbackValue='Pin panel'}"/>
   </DataTemplate>
 </ResourceDictionary>
