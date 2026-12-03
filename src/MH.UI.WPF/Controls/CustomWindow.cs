@@ -1,5 +1,7 @@
 ﻿using MH.Utils.BaseClasses;
+using MH.Utils.Localization;
 using System;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,6 +17,68 @@ namespace MH.UI.WPF.Controls;
 // gap between window and taskbar, not working full screen, ...
 
 public class CustomWindow : Window {
+  internal static class _loc {
+    private static readonly Assembly _assembly = typeof(_loc).Assembly;
+
+    private const string _prefix = "CustomWindow.";
+    public const string TxtFullScreen = _prefix + "btn.FullScreen.ToolTip";
+    public const string TxtMinimize = _prefix + "btn.Minimize.ToolTip";
+    public const string TxtMaximize = _prefix + "btn.Maximize.ToolTip";
+    public const string TxtRestore = _prefix + "btn.Restore.ToolTip";
+    public const string TxtClose = _prefix + "btn.Close.ToolTip";
+
+    static _loc() {
+      LocalizationManager.Register(_assembly, [
+        (TxtFullScreen, "Full screen"),
+        (TxtMinimize, "Minimize"),
+        (TxtMaximize, "Maximize"),
+        (TxtRestore, "Restore"),
+        (TxtClose, "Close")
+      ]);
+    }
+
+    public static void Register() { }
+
+    public static string Get(string key) =>
+      LocalizationManager.Get(_assembly, key);
+  }
+
+  private void _localize() {
+    if (!Dispatcher.CheckAccess()) {
+      Dispatcher.BeginInvoke(new Action(_localize));
+      return;
+    }
+
+    SetValue(_txtFullScreenPropertyKey, _loc.Get(_loc.TxtFullScreen));
+    SetValue(_txtMinimizePropertyKey, _loc.Get(_loc.TxtMinimize));
+    SetValue(_txtMaximizePropertyKey, _loc.Get(_loc.TxtMaximize));
+    SetValue(_txtRestorePropertyKey, _loc.Get(_loc.TxtRestore));
+    SetValue(_txtClosePropertyKey, _loc.Get(_loc.TxtClose));
+  }
+
+  private static readonly DependencyPropertyKey _txtFullScreenPropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(TxtFullScreen), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+  private static readonly DependencyPropertyKey _txtMinimizePropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(TxtMinimize), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+  private static readonly DependencyPropertyKey _txtMaximizePropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(TxtMaximize), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+  private static readonly DependencyPropertyKey _txtRestorePropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(TxtRestore), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+  private static readonly DependencyPropertyKey _txtClosePropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(TxtClose), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+
+  public static readonly DependencyProperty TxtFullScreenProperty = _txtFullScreenPropertyKey.DependencyProperty;
+  public static readonly DependencyProperty TxtMinimizeProperty = _txtMinimizePropertyKey.DependencyProperty;
+  public static readonly DependencyProperty TxtMaximizeProperty = _txtMaximizePropertyKey.DependencyProperty;
+  public static readonly DependencyProperty TxtRestoreProperty = _txtRestorePropertyKey.DependencyProperty;
+  public static readonly DependencyProperty TxtCloseProperty = _txtClosePropertyKey.DependencyProperty;
+
+  public string TxtFullScreen => (string)GetValue(TxtFullScreenProperty);
+  public string TxtMinimize => (string)GetValue(TxtMinimizeProperty);
+  public string TxtMaximize => (string)GetValue(TxtMaximizeProperty);
+  public string TxtRestore => (string)GetValue(TxtRestoreProperty);
+  public string TxtClose => (string)GetValue(TxtCloseProperty);
+
   public static readonly DependencyProperty CanResizeProperty = DependencyProperty.Register(
     nameof(CanResize), typeof(bool), typeof(CustomWindow));
 
@@ -73,6 +137,7 @@ public class CustomWindow : Window {
     x => x!.IsFullScreen = !x.IsFullScreen, x => x != null);
 
   public CustomWindow() {
+    _localize();
     StateChanged += delegate { _onStateChanged(); };
     Loaded += delegate {
       if (WindowState != WindowState.Maximized) return;
@@ -81,6 +146,7 @@ public class CustomWindow : Window {
       if (isFullScreen) IsFullScreen = true;
       WindowState = WindowState.Maximized;
     };
+    LocalizationManager.LanguageChanged += _localize;
   }
 
   public override void OnApplyTemplate() {
