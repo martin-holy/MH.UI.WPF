@@ -17,13 +17,13 @@ public class RelayCommandConverter : BaseMultiConverter {
 
   public override object? Convert(object?[]? values, object? parameter) {
     if (values is not [FrameworkElement fe, RelayCommandBase rc]) return Binding.DoNothing;
-    SetIconData(fe, rc);
-    SetText(fe, rc);
+    _setIconData(fe, rc);
+    _setText(fe, rc);
 
     return Binding.DoNothing;
   }
 
-  private static void SetIconData(FrameworkElement fe, RelayCommandBase rc) {
+  private static void _setIconData(FrameworkElement fe, RelayCommandBase rc) {
     if (string.IsNullOrEmpty(rc.Icon)) return;
 
     switch (fe) {
@@ -39,7 +39,7 @@ public class RelayCommandConverter : BaseMultiConverter {
     }
   }
 
-  private static void SetText(FrameworkElement fe, RelayCommandBase rc) {
+  private static void _setText(FrameworkElement fe, RelayCommandBase rc) {
     if (string.IsNullOrEmpty(rc.Text)) return;
 
     switch (fe) {
@@ -47,14 +47,14 @@ public class RelayCommandConverter : BaseMultiConverter {
       case IconTextButton:
       case SlimButton:
       case IconToggleButton:
-        ((Button)fe).ToolTip ??= rc.Text;
+        fe.SetBinding(FrameworkElement.ToolTipProperty, new Binding(nameof(rc.Text)) { Source = rc });
         break;
       case Button:
-        fe.SetValue(AP.Text.TextProperty, rc.Text);
+        fe.SetBinding(AP.Text.TextProperty, new Binding(nameof(rc.Text)) { Source = rc });
         break;
       case System.Windows.Controls.MenuItem mi:
         if (mi.Header == null || mi.Header is string { Length: 0 })
-          mi.Header = rc.Text;
+          mi.SetBinding(HeaderedItemsControl.HeaderProperty, new Binding(nameof(rc.Text)) { Source = rc });
         break;
     }
   }
