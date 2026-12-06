@@ -77,7 +77,7 @@
           Value="{Binding Speed}">
           <c:PopupSlider.Content>
             <c:IconTextButton
-              ToolTip="{Binding TxtSpeed}"
+              ToolTip="{Binding HintSpeed}"
               ap:Icon.Data="{StaticResource IconSpeed}"
               ap:Text.Text="{Binding Speed, StringFormat={}{0:G2}}"/>
           </c:PopupSlider.Content>
@@ -89,7 +89,7 @@
           Value="{Binding RepeatForSeconds, Mode=TwoWay}">
           <c:PopupSlider.Content>
             <c:IconTextButton
-              ToolTip="{Binding TxtRepeatForSeconds}"
+              ToolTip="{Binding HintRepeatForSeconds}"
               ap:Icon.Data="{StaticResource IconTimer}"
               ap:Text.Text="{Binding RepeatForSeconds, StringFormat={}{0:G2}}"/>
           </c:PopupSlider.Content>
@@ -103,7 +103,7 @@
           Value="{Binding Volume}">
           <c:PopupSlider.Content>
             <c:IconTextButton
-              ToolTip="{Binding TxtVolume}"
+              ToolTip="{Binding HintVolume}"
               ap:Icon.Data="{StaticResource IconVolume}"
               ap:Text.Text="{Binding Volume, StringFormat={}{0:G2}}"/>
           </c:PopupSlider.Content>
@@ -115,13 +115,13 @@
           IsChecked="{Binding IsMuted}"
           Width="22"
           Height="22"
-          ToolTip="{Binding TxtMute}"/>
+          ToolTip="{Binding HintMute}"/>
 
         <!-- Auto play -->
         <c:IconToggleButton
           ap:Icon.Data="{StaticResource IconAutoPlay}"
           IsChecked="{Binding AutoPlay}"
-          ToolTip="{Binding TxtAutoPlay}"/>
+          ToolTip="{Binding HintAutoPlay}"/>
 
         <!-- Play type -->
         <StackPanel x:Name="playTypePanel" Orientation="Horizontal">
