@@ -1,0 +1,8 @@
+# Translation for MH.UI.WPF
+# Language: cs
+
+CustomWindow.btn.Close.ToolTip=Zavřít
+CustomWindow.btn.FullScreen.ToolTip=Celá obrazovka
+CustomWindow.btn.Maximize.ToolTip=Maximalizovat
+CustomWindow.btn.Minimize.ToolTip=Minimalizovat
+CustomWindow.btn.Restore.ToolTip=Obnovit
