@@ -5,6 +5,7 @@
 	- [N] TreeViewItem highlight when drag over
 	- [N] TreeContextMenuBuilder
 	- [N] Czech translation
+	- [U] RelayCommandConverter: binding to command text prop
 
 5.1.0:
 	- [N] Imaging: EncodeJpegTo method
