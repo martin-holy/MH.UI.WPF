@@ -21,19 +21,19 @@ public class CustomWindow : Window {
     private static readonly Assembly _assembly = typeof(_loc).Assembly;
 
     private const string _prefix = "CustomWindow.";
-    public const string TxtFullScreen = _prefix + "btn.FullScreen.ToolTip";
-    public const string TxtMinimize = _prefix + "btn.Minimize.ToolTip";
-    public const string TxtMaximize = _prefix + "btn.Maximize.ToolTip";
-    public const string TxtRestore = _prefix + "btn.Restore.ToolTip";
-    public const string TxtClose = _prefix + "btn.Close.ToolTip";
+    public const string HintFullScreen = _prefix + "btn.FullScreen.hint";
+    public const string HintMinimize = _prefix + "btn.Minimize.hint";
+    public const string HintMaximize = _prefix + "btn.Maximize.hint";
+    public const string HintRestore = _prefix + "btn.Restore.hint";
+    public const string HintClose = _prefix + "btn.Close.hint";
 
     static _loc() {
       LocalizationManager.Register(_assembly, [
-        (TxtFullScreen, "Full screen"),
-        (TxtMinimize, "Minimize"),
-        (TxtMaximize, "Maximize"),
-        (TxtRestore, "Restore"),
-        (TxtClose, "Close")
+        (HintFullScreen, "Full screen"),
+        (HintMinimize, "Minimize"),
+        (HintMaximize, "Maximize"),
+        (HintRestore, "Restore"),
+        (HintClose, "Close")
       ]);
     }
 
@@ -49,35 +49,35 @@ public class CustomWindow : Window {
       return;
     }
 
-    SetValue(_txtFullScreenPropertyKey, _loc.Get(_loc.TxtFullScreen));
-    SetValue(_txtMinimizePropertyKey, _loc.Get(_loc.TxtMinimize));
-    SetValue(_txtMaximizePropertyKey, _loc.Get(_loc.TxtMaximize));
-    SetValue(_txtRestorePropertyKey, _loc.Get(_loc.TxtRestore));
-    SetValue(_txtClosePropertyKey, _loc.Get(_loc.TxtClose));
+    SetValue(_hintFullScreenPropertyKey, _loc.Get(_loc.HintFullScreen));
+    SetValue(_hintMinimizePropertyKey, _loc.Get(_loc.HintMinimize));
+    SetValue(_hintMaximizePropertyKey, _loc.Get(_loc.HintMaximize));
+    SetValue(_hintRestorePropertyKey, _loc.Get(_loc.HintRestore));
+    SetValue(_hintClosePropertyKey, _loc.Get(_loc.HintClose));
   }
 
-  private static readonly DependencyPropertyKey _txtFullScreenPropertyKey = DependencyProperty.RegisterReadOnly(
-    nameof(TxtFullScreen), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
-  private static readonly DependencyPropertyKey _txtMinimizePropertyKey = DependencyProperty.RegisterReadOnly(
-    nameof(TxtMinimize), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
-  private static readonly DependencyPropertyKey _txtMaximizePropertyKey = DependencyProperty.RegisterReadOnly(
-    nameof(TxtMaximize), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
-  private static readonly DependencyPropertyKey _txtRestorePropertyKey = DependencyProperty.RegisterReadOnly(
-    nameof(TxtRestore), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
-  private static readonly DependencyPropertyKey _txtClosePropertyKey = DependencyProperty.RegisterReadOnly(
-    nameof(TxtClose), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+  private static readonly DependencyPropertyKey _hintFullScreenPropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(HintFullScreen), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+  private static readonly DependencyPropertyKey _hintMinimizePropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(HintMinimize), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+  private static readonly DependencyPropertyKey _hintMaximizePropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(HintMaximize), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+  private static readonly DependencyPropertyKey _hintRestorePropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(HintRestore), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
+  private static readonly DependencyPropertyKey _hintClosePropertyKey = DependencyProperty.RegisterReadOnly(
+    nameof(HintClose), typeof(string), typeof(CustomWindow), new PropertyMetadata(string.Empty));
 
-  public static readonly DependencyProperty TxtFullScreenProperty = _txtFullScreenPropertyKey.DependencyProperty;
-  public static readonly DependencyProperty TxtMinimizeProperty = _txtMinimizePropertyKey.DependencyProperty;
-  public static readonly DependencyProperty TxtMaximizeProperty = _txtMaximizePropertyKey.DependencyProperty;
-  public static readonly DependencyProperty TxtRestoreProperty = _txtRestorePropertyKey.DependencyProperty;
-  public static readonly DependencyProperty TxtCloseProperty = _txtClosePropertyKey.DependencyProperty;
+  public static readonly DependencyProperty HintFullScreenProperty = _hintFullScreenPropertyKey.DependencyProperty;
+  public static readonly DependencyProperty HintMinimizeProperty = _hintMinimizePropertyKey.DependencyProperty;
+  public static readonly DependencyProperty HintMaximizeProperty = _hintMaximizePropertyKey.DependencyProperty;
+  public static readonly DependencyProperty HintRestoreProperty = _hintRestorePropertyKey.DependencyProperty;
+  public static readonly DependencyProperty HintCloseProperty = _hintClosePropertyKey.DependencyProperty;
 
-  public string TxtFullScreen => (string)GetValue(TxtFullScreenProperty);
-  public string TxtMinimize => (string)GetValue(TxtMinimizeProperty);
-  public string TxtMaximize => (string)GetValue(TxtMaximizeProperty);
-  public string TxtRestore => (string)GetValue(TxtRestoreProperty);
-  public string TxtClose => (string)GetValue(TxtCloseProperty);
+  public string HintFullScreen => (string)GetValue(HintFullScreenProperty);
+  public string HintMinimize => (string)GetValue(HintMinimizeProperty);
+  public string HintMaximize => (string)GetValue(HintMaximizeProperty);
+  public string HintRestore => (string)GetValue(HintRestoreProperty);
+  public string HintClose => (string)GetValue(HintCloseProperty);
 
   public static readonly DependencyProperty CanResizeProperty = DependencyProperty.Register(
     nameof(CanResize), typeof(bool), typeof(CustomWindow));

@@ -47,7 +47,7 @@
   <DataTemplate x:Key="MH.DT.CustomWindow.Buttons" DataType="{x:Type mhc:CustomWindow}">
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
       <Button
-        ToolTip="{Binding TxtMinimize}"
+        ToolTip="{Binding HintMinimize}"
         Content="&#xE949;"
         Style="{StaticResource MH.S.Button.Window}"
         Command="mhc:CustomWindow.MinimizeWindowCommand"
@@ -55,7 +55,7 @@
 
       <Button
         x:Name="btnFullScreen"
-        ToolTip="{Binding TxtFullScreen}"
+        ToolTip="{Binding HintFullScreen}"
         Content="&#xE2B4;"
         Style="{StaticResource MH.S.Button.Window}"
         Command="mhc:CustomWindow.ToggleFullScreenCommand"
@@ -63,7 +63,7 @@
 
       <Button
         x:Name="btnRestore"
-        ToolTip="{Binding TxtRestore}"
+        ToolTip="{Binding HintRestore}"
         Content="&#xE923;"
         FontSize="12"
         Style="{StaticResource MH.S.Button.Window}"
@@ -72,7 +72,7 @@
 
       <Button
         x:Name="btnMaximize"
-        ToolTip="{Binding TxtMaximize}"
+        ToolTip="{Binding HintMaximize}"
         Content="&#xE922;"
         FontSize="12"
         Style="{StaticResource MH.S.Button.Window}"
@@ -80,7 +80,7 @@
         CommandParameter="{Binding}"/>
 
       <Button
-        ToolTip="{Binding TxtClose}"
+        ToolTip="{Binding HintClose}"
         Content="&#xE106;"
         Style="{StaticResource MH.S.Button.Window.Close}"
         Command="mhc:CustomWindow.CloseWindowCommand"
