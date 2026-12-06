@@ -24,6 +24,6 @@
       Height="20"
       IsThreeState="False"
       IsChecked="{Binding IsPinned, FallbackValue=False}"
-      ToolTip="{Binding TxtPinButton, FallbackValue='Pin panel'}"/>
+      ToolTip="{Binding HintPinButton, FallbackValue='Pin panel'}"/>
   </DataTemplate>
 </ResourceDictionary>
