@@ -1,4 +1,4 @@
-5.2.0(not released):
+5.2.0:
 	- [U] VideoFrameSaver: Open timeout
 	- [B] Imaging: EncodeJpegTo, Exif thumbnail
 	- [N] DropTargetHighlight: IsDragOver dependency property
@@ -6,6 +6,8 @@
 	- [N] TreeContextMenuBuilder
 	- [N] Czech translation
 	- [U] RelayCommandConverter: binding to command text prop
+	- [U] MH.UI 6.2.0
+	- [U] MH.Utils 5.3.0
 
 5.1.0:
 	- [N] Imaging: EncodeJpegTo method

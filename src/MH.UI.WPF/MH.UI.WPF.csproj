@@ -25,9 +25,9 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<RepositoryUrl>https://github.com/martin-holy/MH.UI.WPF</RepositoryUrl>
 
-		<Version>5.1.0</Version>
+		<Version>5.2.0</Version>
 		<AssemblyVersion>5.0.0.0</AssemblyVersion>
-		<FileVersion>5.1.0.0</FileVersion>
+		<FileVersion>5.2.0.0</FileVersion>
 
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -37,12 +37,12 @@
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.19" />
   </ItemGroup>
 
-	<ItemGroup Condition="'$(Configuration)'=='Release'">
-		<PackageReference Include="MH.UI" Version="6.1.0" />
-		<PackageReference Include="MH.Utils" Version="5.1.0" />
+	<ItemGroup Condition="'$(Configuration)'=='Release' and '$(UseLocalProjects)'!='true'">
+		<PackageReference Include="MH.UI" Version="6.2.0" />
+		<PackageReference Include="MH.Utils" Version="5.3.0" />
 	</ItemGroup>
 
-	<ItemGroup Condition="'$(Configuration)'=='Debug'">
+	<ItemGroup Condition="'$(Configuration)'=='Debug' or '$(UseLocalProjects)'=='true'">
 		<ProjectReference Include="..\..\..\MH.UI\src\MH.UI\MH.UI.csproj" />
 		<ProjectReference Include="..\..\..\MH.Utils\src\MH.Utils\MH.Utils.csproj" />
 	</ItemGroup>
