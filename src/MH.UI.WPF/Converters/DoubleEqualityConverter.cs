@@ -49,7 +49,7 @@ public class DoubleEqualityConverter : BaseConverter {
   public bool DoIsLessOrEqual { get; init; }
 
   public override object? Convert(object? value, object? parameter) {
-    if (value is not double v || parameter is not double p)
+    if (value is not double v || !double.TryParse(parameter?.ToString(), out double p))
       return Binding.DoNothing;
 
     if (DoIsEqual) return v == p;
