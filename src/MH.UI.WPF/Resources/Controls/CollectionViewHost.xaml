@@ -94,7 +94,7 @@
   </DataTemplate>
 
   <DataTemplate x:Key="MH.DT.CollectionViewItem" DataType="{x:Type mhuInt:ISelectable}">
-    <Grid UseLayoutRounding="True">
+    <Grid x:Name="root" UseLayoutRounding="True" Background="Transparent">
       <Border
         x:Name="border"
         BorderThickness="{Binding Source={x:Static uic:CollectionView.ItemBorderSize}}"
@@ -114,15 +114,33 @@
         Margin="0"
         Visibility="Hidden">
 
-        <Polygon
-          Width="40"
-          Height="40"
-          Points="0,40 40,40 40,0"
-          Stroke="Black"
-          StrokeThickness="1"
-          HorizontalAlignment="Right"
-          VerticalAlignment="Bottom"
-          Fill="{DynamicResource MH.B.Accent9}"/>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="24"/>
+          </Grid.ColumnDefinitions>
+
+          <Polygon
+            Grid.ColumnSpan="2"
+            Width="40"
+            Height="40"
+            Points="0,40 40,40 40,0"
+            Stroke="Black"
+            StrokeThickness="1"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            Fill="{DynamicResource MH.B.Accent9}"/>
+
+          <TextBlock
+            x:Name="selectedCount"
+            Grid.Column="1"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Margin="0,0,3,3"
+            Effect="{StaticResource MH.Effects.DropShadow}"
+            Text="{Binding ViewModel.SelectedCount, RelativeSource={RelativeSource AncestorType={x:Type c:CollectionViewHost}}}"
+            Visibility="Collapsed"/>
+        </Grid>
       </Border>
     </Grid>
 
@@ -130,6 +148,16 @@
       <DataTrigger Binding="{Binding IsSelected}" Value="True">
         <Setter TargetName="selectionBorder" Property="Visibility" Value="Visible"/>
       </DataTrigger>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding ViewModel.SelectedCount,
+                               RelativeSource={RelativeSource AncestorType={x:Type c:CollectionViewHost}},
+                               Converter={x:Static conv:IntEqualityConverter.IsGreaterThan}, ConverterParameter=0}"
+                     Value="True"/>
+          <Condition Binding="{Binding IsMouseOver, ElementName=root}" Value="True"/>
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="selectedCount" Property="Visibility" Value="Visible"/>
+      </MultiDataTrigger>
     </DataTemplate.Triggers>
   </DataTemplate>
 
