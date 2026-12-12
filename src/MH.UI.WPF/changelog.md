@@ -1,3 +1,7 @@
+5.3.0(not released):
+	- [N] IntEqualityConverter
+	- [U] CollectionViewItem: Count of selected items over the thumbnail
+
 5.2.0:
 	- [U] VideoFrameSaver: Open timeout
 	- [B] Imaging: EncodeJpegTo, Exif thumbnail
