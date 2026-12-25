@@ -279,6 +279,26 @@
 
               <ItemsPresenter/>
             </ScrollViewer>
+
+            <Popup
+              x:Name="PART_ScrollToolTipPopup"
+              Placement="Relative"
+              StaysOpen="True"
+              AllowsTransparency="True"
+              IsHitTestVisible="False"
+              DataContext="{Binding ViewModel, RelativeSource={RelativeSource TemplatedParent}}">
+
+              <Border
+                Background="{StaticResource MH.B.C.Static.Ba}" 
+                BorderBrush="{StaticResource MH.B.C.Static.Bo}" 
+                BorderThickness="1">
+
+                <ContentPresenter
+                  Content="{Binding ScrollToolTipContent}"
+                  ContentTemplate="{Binding VerticalScrollBarToolTipContentTemplate}"
+                  Margin="6,4"/>
+              </Border>
+            </Popup>
           </Grid>
 
           <ControlTemplate.Triggers>

@@ -4,6 +4,9 @@ using MH.Utils.Tree;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using UIC = MH.UI.Controls;
@@ -16,13 +19,23 @@ public class TreeViewHost : ListBox, UIC.ITreeViewHost {
   private double _resetHOffset;
   private ScrollViewer _sv = null!;
   private readonly ObservableCollection<FlatTreeItem> _items = [];
+  private Popup _scrollToolTipPopup = null!;
+  private ScrollBar _verticalScrollBar = null!;
 
   public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(
     nameof(ViewModel), typeof(UIC.TreeView), typeof(TreeViewHost), new(_viewModelChanged));
 
+  public static readonly DependencyProperty VerticalScrollBarToolTipContentTemplateProperty = DependencyProperty.Register(
+    nameof(VerticalScrollBarToolTipContentTemplate), typeof(DataTemplate), typeof(TreeViewHost));
+
   public UIC.TreeView? ViewModel {
     get => (UIC.TreeView?)GetValue(ViewModelProperty);
     set => SetValue(ViewModelProperty, value);
+  }
+
+  public DataTemplate? VerticalScrollBarToolTipContentTemplate {
+    get => (DataTemplate?)GetValue(VerticalScrollBarToolTipContentTemplateProperty);
+    set => SetValue(VerticalScrollBarToolTipContentTemplateProperty, value);
   }
 
   private static void _viewModelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) {
@@ -42,9 +55,34 @@ public class TreeViewHost : ListBox, UIC.ITreeViewHost {
     _sv = (ScrollViewer)Template.FindName("PART_ScrollViewer", this);
     _sv.IsVisibleChanged += delegate { ViewModel?.SetVisible(_sv.IsVisible); };
     _sv.ScrollChanged += _onScrollChanged;
+    _sv.ApplyTemplate();
+
+    _scrollToolTipPopup = (Popup)Template.FindName("PART_ScrollToolTipPopup", this);
+    _scrollToolTipPopup.PlacementTarget = _sv;
+
+    _verticalScrollBar = (ScrollBar)_sv.Template.FindName("PART_VerticalScrollBar", _sv);
+    _initVerticalScrollBarToolTip();
 
     ViewModel?.SetVisible(_sv.IsVisible);
     _setItemsSource();
+  }
+
+  private void _initVerticalScrollBarToolTip() {
+    var content = new ContentPresenter();
+
+    content.SetBinding(
+      ContentPresenter.ContentProperty,
+      new Binding("ViewModel.ScrollToolTipContent") { Source = this });
+
+    content.SetBinding(
+      ContentPresenter.ContentTemplateProperty,
+      new Binding(nameof(VerticalScrollBarToolTipContentTemplate)) { Source = this });
+
+    _verticalScrollBar.ToolTip = new ToolTip { Content = content };
+
+    _verticalScrollBar.PreviewMouseLeftButtonDown += _onScrollToolTipMouseDown;
+    _verticalScrollBar.PreviewMouseLeftButtonUp += _onScrollToolTipMouseUp;
+    _verticalScrollBar.PreviewMouseMove += _onScrollToolTipMouseMove;
   }
 
   // BUG this is not called
@@ -61,6 +99,26 @@ public class TreeViewHost : ListBox, UIC.ITreeViewHost {
       _resetHScroll = false;
       _sv.ScrollToHorizontalOffset(_resetHOffset);
     }
+  }
+
+  private void _onScrollToolTipMouseDown(object sender, MouseButtonEventArgs e) {
+    _updateScrollToolTipPosition(e);
+    _scrollToolTipPopup.IsOpen = ViewModel?.ScrollToolTipContent != null;
+  }
+
+  private void _onScrollToolTipMouseUp(object sender, MouseButtonEventArgs e) {
+    _scrollToolTipPopup.IsOpen = false;
+  }
+
+  private void _onScrollToolTipMouseMove(object sender, MouseEventArgs e) {
+    if (_scrollToolTipPopup.IsOpen)
+      _updateScrollToolTipPosition(e);
+  }
+
+  private void _updateScrollToolTipPosition(MouseEventArgs e) {
+    var position = e.GetPosition(_sv);
+    _scrollToolTipPopup.HorizontalOffset = position.X + 12;
+    _scrollToolTipPopup.VerticalOffset = position.Y + 12;
   }
 
   private void _setItemsSource() {
