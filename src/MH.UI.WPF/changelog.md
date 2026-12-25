@@ -2,6 +2,8 @@
 	- [N] IntEqualityConverter
 	- [U] CollectionViewItem: Count of selected items over the thumbnail
 	- [B] DoubleEqualityConverter: Parameter conversion
+	- [N] CollectionView: Position/Count in vertical scroll bar tool tip
+	- [N] TreeViewHost: Vertical scroll bar tool tip
 
 5.2.0:
 	- [U] VideoFrameSaver: Open timeout
