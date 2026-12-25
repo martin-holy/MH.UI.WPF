@@ -35,9 +35,14 @@
       </Setter.Value>
     </Setter>
   </Style>
+  
+  <DataTemplate x:Key="MH.S.CollectionViewScrollToolTip">
+    <TextBlock Text="{Binding}" />
+  </DataTemplate>
 
   <Style x:Key="MH.S.CollectionViewHost" TargetType="c:CollectionViewHost" BasedOn="{StaticResource MH.S.TreeViewHost}">
     <Setter Property="ItemContainerStyle" Value="{DynamicResource MH.S.CollectionViewTreeItem}"/>
+    <Setter Property="VerticalScrollBarToolTipContentTemplate" Value="{StaticResource MH.S.CollectionViewScrollToolTip}"/>
   </Style>
 
   <DataTemplate x:Key="MH.UI.Controls.CollectionViewGroup" DataType="{x:Type mhut:FlatTreeItem}">
