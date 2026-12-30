@@ -4,6 +4,7 @@
 	- [B] DoubleEqualityConverter: Parameter conversion
 	- [N] CollectionView: Position/Count in vertical scroll bar tool tip
 	- [N] TreeViewHost: Vertical scroll bar tool tip
+	- [U] PopupSlider: Close with Escape or Enter
 
 5.2.0:
 	- [U] VideoFrameSaver: Open timeout
