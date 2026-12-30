@@ -28,17 +28,26 @@ public class PopupSlider : Slider {
     if (Content == null || GetTemplateChild("PART_Popup") is not Popup popup) return;
 
     Content.Click += delegate { popup.IsOpen = true; };
+    popup.Opened += delegate { popup.Child?.Focus(); };
+    popup.PreviewMouseUp += delegate { _closePopup(popup); };
 
-    popup.PreviewMouseUp += delegate {
-      popup.IsOpen = false;
-
-      if (PopupClosedCommand?.CanExecute(null) == true)
-        PopupClosedCommand.Execute(null);
+    popup.PreviewKeyDown += (_, e) => {
+      if (e.Key is not (Key.Escape or Key.Enter)) return;
+      e.Handled = true;
+      _closePopup(popup, restoreFocus: true);
     };
 
     popup.CustomPopupPlacementCallback += (size, targetSize, _) => {
       var x = targetSize.Width / 2 - size.Width / 2;
       return [new(new(x, targetSize.Height), PopupPrimaryAxis.Vertical)];
     };
+  }
+
+  private void _closePopup(Popup popup, bool restoreFocus = false) {
+    popup.IsOpen = false;
+    if (restoreFocus) Content?.Focus();
+
+    if (PopupClosedCommand?.CanExecute(null) == true)
+      PopupClosedCommand.Execute(null);
   }
 }
