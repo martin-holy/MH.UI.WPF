@@ -58,10 +58,10 @@ public class RangeSlider : Control {
     if (_startArea == null || _selectedArea == null || _endArea == null) return arrangeSize;
 
     var size = _sliderContainer?.ActualWidth ?? bounds.Width;
-    var start = Range == null || Range.Start == 0 ? 0 : (Range.Start - Range.Min) / (Range.Max - Range.Min) * size;
-    var end = Range == null || Range.End == 0 ? size : (Range.End - Range.Min) / (Range.Max - Range.Min) * size;
-    if (double.IsNaN(start) || start < 0) start = 0;
-    if (double.IsNaN(end) || end > size) end = size;
+    var start = Range == null ? 0 : (Range.Start - Range.Min) / (Range.Max - Range.Min) * size;
+    var end = Range == null ? size : (Range.End - Range.Min) / (Range.Max - Range.Min) * size;
+    start = double.IsNaN(start) ? 0 : Math.Clamp(start, 0, size);
+    end = double.IsNaN(end) ? size : Math.Clamp(end, start, size);
     var rectStart = new Rect(0, 0, start, bounds.Height);
     var rectSelected = new Rect(start, 0, end - start, bounds.Height);
     var rectEnd = new Rect(end, 0, size - end, bounds.Height);
@@ -73,6 +73,48 @@ public class RangeSlider : Control {
     _endThumb?.Arrange(rectEnd);
 
     return arrangeSize;
+  }
+
+  protected override void OnKeyDown(KeyEventArgs e) {
+    base.OnKeyDown(e);
+    if (e.Handled || e.KeyboardDevice.Modifiers != ModifierKeys.None || Range is not { } range) return;
+
+    var start = _startThumb?.IsKeyboardFocused == true;
+    if (!start && _endThumb?.IsKeyboardFocused != true) return;
+
+    var min = start ? range.Min : range.Start;
+    var max = start ? range.End : range.Max;
+    var current = start ? range.Start : range.End;
+    if (min > max) return;
+
+    double value;
+    switch (e.Key) {
+      case Key.Home:
+        value = min;
+        break;
+      case Key.End:
+        value = max;
+        break;
+      case Key.Left:
+      case Key.Right:
+      case Key.Down:
+      case Key.Up:
+        var tick = TickFrequency;
+        if (!double.IsFinite(tick) || tick <= 0) return;
+        var increase = e.Key is Key.Right or Key.Up;
+        if ((e.Key is Key.Left or Key.Right) && FlowDirection == FlowDirection.RightToLeft)
+          increase = !increase;
+        value = Math.Clamp((current + (increase ? tick : -tick)).RoundTo(tick), min, max);
+        break;
+      default:
+        return;
+    }
+
+    e.Handled = true;
+    if (value == current) return;
+    if (start) range.Start = value;
+    else range.End = value;
+    range.RaiseChanged();
   }
 
   private void _onSliderPreviewMouseDown(object sender, MouseButtonEventArgs e) {

@@ -33,7 +33,7 @@ The library targets .NET 8 for Windows and follows an MVVM-friendly design, inte
 - `VideoFrameSaver` — Captures video frames through WPF media infrastructure and implements the shared `IVideoFrameSaver` contract.
 - `ZoomAndPanHost` — WPF host for shared zoom-and-pan behavior, including viewport interaction and animation.
 - `SlidePanelHost` / `SlidePanelsGridHost` — Present shared slide panels as content and grid-based layouts.
-- `RangeSlider` — Range-selection control with two adjustable values.
+- `RangeSlider` — Range-selection control with two adjustable values. Use Tab or Shift+Tab to focus either thumb. Arrow keys move it by one tick. Home and End move it to its lowest and highest allowed values without crossing the other thumb.
 - `PopupSlider` — Slider with a popup-based value interaction.
 - `CalendarExt` — Extended WPF calendar control.
 
